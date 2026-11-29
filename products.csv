@@ -1,6 +1,0 @@
-product_id,product_name,category,unit_cost,unit_price,current_stock,reorder_point
-P100,Wireless Mouse,Electronics,12.50,24.99,42,20
-P101,USB-C Cable,Electronics,3.20,9.99,18,25
-P102,Notebook,Stationery,1.10,3.50,120,30
-P103,Desk Lamp,Home Office,18.00,34.99,9,10
-P104,Water Bottle,Home,5.50,14.99,0,15

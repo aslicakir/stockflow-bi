@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#101613" />
+    <meta name="description" content="StockFlow BI sample inventory and sales dashboard." />
+    <title>StockFlow BI — Inventory overview</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <script type="module" src="./app.js"></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="#overview" aria-label="StockFlow BI home">
+          <span class="brand-mark">S</span>
+          <span>stockflow<span class="brand-light">.bi</span></span>
+        </a>
+        <p class="nav-caption">WORKSPACE</p>
+        <a class="nav-item active" href="#overview"><span class="nav-glyph">◫</span>Overview</a>
+        <a class="nav-item" href="#inventory"><span class="nav-glyph">▤</span>Inventory</a>
+        <a class="sidebar-link" href="https://github.com/aslicakir/stockflow-bi" target="_blank" rel="noreferrer">
+          <span class="github-mark">⌘</span> View source on GitHub <span class="external">↗</span>
+        </a>
+        <div class="sidebar-bottom">
+          <div class="sample-badge"><span></span> Sample workspace</div>
+          <p>Illustrative data for a small retail store.<br />No live store connection.</p>
+        </div>
+      </aside>
+      <main class="main-content" id="overview">
+        <header class="topbar">
+          <div class="breadcrumbs">Workspace <span>/</span> <strong>Overview</strong></div>
+          <div class="topbar-right">
+            <span class="period-pill"><span class="period-dot"></span> Jan — Mar 2026</span>
+            <span class="avatar" aria-label="StockFlow">SF</span>
+          </div>
+        </header>
+        <section class="page-intro">
+          <div>
+            <p class="eyebrow">INVENTORY INTELLIGENCE</p>
+            <h1>See the whole picture<span>.</span></h1>
+            <p class="intro-copy">A clear view of what is selling, what is running low, and where to focus next.</p>
+          </div>
+          <div class="updated-note"><span class="live-dot"></span> Demo dataset · refreshed from source files</div>
+        </section>
+        <section class="metric-grid" aria-label="Business summary">
+          <article class="metric-card">
+            <div class="metric-heading"><span>Sales revenue</span><span class="metric-icon revenue-icon">↗</span></div>
+            <strong id="revenue-total" class="metric-value">—</strong>
+            <span class="metric-foot">Across the sample period</span>
+          </article>
+          <article class="metric-card">
+            <div class="metric-heading"><span>Units sold</span><span class="metric-icon units-icon">▥</span></div>
+            <strong id="units-total" class="metric-value">—</strong>
+            <span class="metric-foot">Recorded sales</span>
+          </article>
+          <article class="metric-card">
+            <div class="metric-heading"><span>Reorder attention</span><span class="metric-icon alert-icon">!</span></div>
+            <strong id="reorder-total" class="metric-value">—</strong>
+            <span class="metric-foot">At or below reorder point</span>
+          </article>
+          <article class="metric-card">
+            <div class="metric-heading"><span>Stock value</span><span class="metric-icon stock-icon">◇</span></div>
+            <strong id="stock-value" class="metric-value">—</strong>
+            <span class="metric-foot">Current quantity × unit cost</span>
+          </article>
+        </section>
+        <section class="chart-grid" aria-label="Sales charts">
+          <article class="panel trend-panel">
+            <div class="panel-heading">
+              <div><p class="panel-kicker">SALES PERFORMANCE</p><h2>Revenue over time</h2></div>
+              <span id="period-total" class="panel-total">—</span>
+            </div>
+            <div id="trend-chart" class="chart-area" role="img" aria-label="Monthly sales revenue chart"></div>
+            <div class="chart-legend"><span class="legend-swatch"></span>Revenue <span class="legend-note">USD</span></div>
+          </article>
+          <article class="panel category-panel">
+            <div class="panel-heading">
+              <div><p class="panel-kicker">PRODUCT MIX</p><h2>Revenue by category</h2></div>
+              <span class="mini-label">All sales</span>
+            </div>
+            <div id="category-chart" class="category-chart" role="img" aria-label="Revenue by product category chart"></div>
+            <p class="chart-note">Revenue = units sold × listed unit price.</p>
+          </article>
+        </section>
+        <section class="bottom-grid" id="inventory">
+          <article class="panel inventory-panel">
+            <div class="panel-heading inventory-heading">
+              <div><p class="panel-kicker">STOCK HEALTH</p><h2>Inventory overview</h2></div>
+              <label class="search-box"><span class="sr-only">Search products</span><span class="search-symbol">⌕</span><input id="product-search" type="search" placeholder="Search products" /></label>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>PRODUCT</th><th>CATEGORY</th><th>UNITS SOLD</th><th>REVENUE</th><th>IN STOCK</th><th>STATUS</th></tr></thead>
+                <tbody id="product-rows"></tbody>
+              </table>
+            </div>
+            <div class="table-footer"><span id="row-count">—</span><span>Source: products.csv + sales.csv</span></div>
+          </article>
+          <article class="panel alerts-panel">
+            <div class="panel-heading">
+              <div><p class="panel-kicker">ACTION NEEDED</p><h2>Reorder watch</h2></div>
+              <span id="alert-count" class="alert-count">—</span>
+            </div>
+            <div id="reorder-list" class="reorder-list"></div>
+            <div class="alert-foot"><span class="alert-foot-icon">i</span><span>Alerts appear when stock is at or below its reorder point.</span></div>
+          </article>
+        </section>
+        <footer class="footer">
+          <span>STOCKFLOW BI <span class="footer-separator">·</span> SAMPLE DATA</span>
+          <span>Python + SQL analysis <span class="footer-separator">·</span> Interactive dashboard</span>
+        </footer>
+      </main>
+    </div>
+    <noscript>This dashboard needs JavaScript enabled to load its sample data.</noscript>
+  </body>
+</html>

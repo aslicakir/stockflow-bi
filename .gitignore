@@ -1,0 +1,4 @@
+/output/
+/dashboard/data.json
+__pycache__/
+*.py[cod]
